@@ -54,7 +54,7 @@ body {
     33.34%,
     91.67% {
         opacity: 0;
-        transform: translateY(0.5em) rotateX(-70deg);
+        transform: translateY(0.5em) rotateX(-90deg);
         animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     }
 
