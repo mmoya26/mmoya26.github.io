@@ -1,7 +1,65 @@
-@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import "tailwindcss";
 
 body {
-    font-family: "Raleway", sans-serif;
+    font-family: "Inter", sans-serif;
     font-style: normal;
+    background-color: #F5F5F7;
+}
+
+.word-flip {
+    --flip-duration: 5s;
+
+    display: inline-grid;
+    vertical-align: baseline;
+    perspective: 500px;
+}
+
+.word-flip__item {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+    transform-origin: 50% 50%;
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+    animation: word-flip var(--flip-duration) infinite;
+}
+
+/* Delays update automatically when you change --flip-duration */
+.word-flip__item:nth-child(2) {
+    animation-delay: calc(var(--flip-duration) * -2 / 3);
+}
+
+.word-flip__item:nth-child(3) {
+    animation-delay: calc(var(--flip-duration) * -1 / 3);
+}
+
+/* Optional: adjust the pause vs. flip speed inside the 33.33% slot per word.
+   - Hold time: 0% to 25% (raise 25% and 91.67% together for a faster flip)
+   - Exit flip: 25% to 33.33%
+   - Enter flip: 91.67% to 100% (keep 100% - enter = 33.33% - exit) */
+@keyframes word-flip {
+
+    0%,
+    25% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg);
+        animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    33.33% {
+        opacity: 0;
+        transform: translateY(-0.5em) rotateX(70deg);
+    }
+
+    33.34%,
+    91.67% {
+        opacity: 0;
+        transform: translateY(0.5em) rotateX(-70deg);
+        animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg);
+    }
 }
